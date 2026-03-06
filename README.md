@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Storage Operations MVP
 
-## Getting Started
+This project is a starter app for student storage operations (pickup, storage, delivery) with tote tracking.
 
-First, run the development server:
+## What it includes
+
+- Student record creation
+- Tote creation and assignment to student
+- Tote status workflow: `created` → `picked_up` → `in_storage` → `out_for_delivery` → `delivered`
+- Tote storage location tracking
+- Printable tote label page with QR code
+- Local JSON persistence (no database setup required for MVP demo)
+- Account login with role-based access (`user` and company owner)
+- Data privacy: users can only access their own records
+- Owner visibility: only the company owner account can access all records
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Configure the company owner account
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To control which account can see all data, set:
 
-## Learn More
+```bash
+COMPANY_OWNER_EMAIL=owner@yourcompany.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+Behavior:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- The configured owner email is the only account with full visibility.
+- All other registered accounts are restricted to their own data.
+- If not set, first registered account becomes owner (fallback behavior).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Data storage
 
-## Deploy on Vercel
+- Records are saved in `data/store.json`
+- This file is created automatically when you first run the app
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API endpoints
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Authentication:
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
+
+Protected data endpoints (require login):
+
+- `GET /api/students`
+- `POST /api/students`
+- `GET /api/students/:id`
+- `GET /api/totes`
+- `POST /api/totes`
+- `GET /api/totes/:id`
+- `PATCH /api/totes/:id`
+- `GET /api/labels/:toteId` (returns QR SVG)
+
+## Suggested next upgrades for production
+
+- Replace JSON file with PostgreSQL (Supabase)
+- Add staff login roles (admin/driver)
+- Add mobile scan workflow with camera
+- Add SMS reminders for pickup and delivery windows
+- Add route optimization for delivery runs

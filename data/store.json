@@ -1,0 +1,154 @@
+{
+  "accounts": [
+    {
+      "id": "2839d2bb-480c-4045-a6af-78d0e2c96ce6",
+      "fullName": "Fabrice",
+      "email": "afabrice906@gmail.com",
+      "passwordHash": "bf0e9c04b03ab8a14b474d6e4a1781e1:efe304addca92a26b7b1390093a8f52556aadf7c3a32962576d684e5c45424c4efb8c6b2eabe03e80c404d05e704f6de22fffd76152ae0d7c1457bca0448aed4",
+      "role": "manager",
+      "createdAt": "2026-02-23T04:04:15.762Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "c1b7cc0a4c5d863ca6f81c99c380bcdb53d458bfc0514f8d",
+      "accountId": "2839d2bb-480c-4045-a6af-78d0e2c96ce6",
+      "createdAt": "2026-03-06T22:15:23.264Z",
+      "expiresAt": "2026-03-13T22:15:23.264Z"
+    }
+  ],
+  "students": [
+    {
+      "id": "5b7b6109-c8dc-48a4-8242-9404b2443eb3",
+      "toteIds": [
+        "96c226ae-b130-4e8b-ae53-b3ad26317596"
+      ],
+      "createdAt": "2026-02-23T04:05:15.711Z",
+      "ownerAccountId": "2839d2bb-480c-4045-a6af-78d0e2c96ce6",
+      "fullName": "Stan",
+      "phone": "9i9u89",
+      "apartment": "jiu9ui9",
+      "offTrackDate": "2026-02-25",
+      "returnDate": "2026-02-24",
+      "notes": ""
+    },
+    {
+      "id": "f56f6651-4bdb-4a3c-8749-51d7408d4f26",
+      "toteIds": [
+        "6b1ca55a-c360-41c6-a188-85ac4d230f7f",
+        "50cef1fd-1536-46f5-89ff-e3999c027e48"
+      ],
+      "createdAt": "2026-02-20T20:41:34.448Z",
+      "fullName": "Stanley Andre",
+      "phone": "385 520 7616",
+      "apartment": "The Village ",
+      "offTrackDate": "2026-02-27",
+      "returnDate": "2026-02-24",
+      "notes": "uuu",
+      "ownerAccountId": ""
+    },
+    {
+      "id": "62698fbd-c058-4404-812e-ae4e4bf7e355",
+      "toteIds": [
+        "c69a24e1-57c6-406d-8ad7-dbd4b4e056eb"
+      ],
+      "createdAt": "2026-02-20T20:36:58.401Z",
+      "fullName": "Fabrice Andre",
+      "phone": "385 520 7616",
+      "apartment": "777",
+      "offTrackDate": "2026-02-21",
+      "returnDate": "2026-02-19",
+      "notes": "dnu",
+      "ownerAccountId": ""
+    }
+  ],
+  "totes": [
+    {
+      "id": "96c226ae-b130-4e8b-ae53-b3ad26317596",
+      "createdAt": "2026-02-23T04:05:22.518Z",
+      "status": "created",
+      "photoUrl": "",
+      "history": [
+        {
+          "status": "created",
+          "at": "2026-02-23T04:05:22.518Z",
+          "note": "Tote created"
+        }
+      ],
+      "ownerAccountId": "2839d2bb-480c-4045-a6af-78d0e2c96ce6",
+      "studentId": "5b7b6109-c8dc-48a4-8242-9404b2443eb3",
+      "code": "TOTE-0004",
+      "location": "poki90",
+      "notes": ""
+    },
+    {
+      "id": "6b1ca55a-c360-41c6-a188-85ac4d230f7f",
+      "createdAt": "2026-02-20T20:42:17.626Z",
+      "status": "created",
+      "photoUrl": "",
+      "history": [
+        {
+          "status": "created",
+          "at": "2026-02-20T20:42:17.626Z",
+          "note": "Tote created"
+        }
+      ],
+      "studentId": "f56f6651-4bdb-4a3c-8749-51d7408d4f26",
+      "code": "TOTE-0003",
+      "location": "",
+      "notes": "",
+      "ownerAccountId": ""
+    },
+    {
+      "id": "50cef1fd-1536-46f5-89ff-e3999c027e48",
+      "createdAt": "2026-02-20T20:41:50.670Z",
+      "status": "created",
+      "photoUrl": "",
+      "history": [
+        {
+          "status": "created",
+          "at": "2026-02-20T20:41:50.670Z",
+          "note": "Tote created"
+        }
+      ],
+      "studentId": "f56f6651-4bdb-4a3c-8749-51d7408d4f26",
+      "code": "TOTE-0002",
+      "location": "",
+      "notes": "u98u98",
+      "ownerAccountId": ""
+    },
+    {
+      "id": "c69a24e1-57c6-406d-8ad7-dbd4b4e056eb",
+      "createdAt": "2026-02-20T20:37:36.977Z",
+      "status": "picked_up",
+      "photoUrl": "",
+      "history": [
+        {
+          "status": "picked_up",
+          "at": "2026-02-20T20:38:17.731Z",
+          "note": "Status updated to picked_up"
+        },
+        {
+          "status": "out_for_delivery",
+          "at": "2026-02-20T20:38:11.598Z",
+          "note": "Status updated to out_for_delivery"
+        },
+        {
+          "status": "picked_up",
+          "at": "2026-02-20T20:38:04.145Z",
+          "note": "Status updated to picked_up"
+        },
+        {
+          "status": "created",
+          "at": "2026-02-20T20:37:36.977Z",
+          "note": "Tote created"
+        }
+      ],
+      "studentId": "62698fbd-c058-4404-812e-ae4e4bf7e355",
+      "code": "TOTE-0001",
+      "location": "",
+      "notes": "FJ I O",
+      "ownerAccountId": ""
+    }
+  ]
+}
